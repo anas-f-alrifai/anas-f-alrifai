@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anas Al-Rifai — IT Support & Web Systems Specialist</title>
+  <meta name="description"
+    content="IT infrastructure specialist in network engineering, system administration, and full-stack web development. Building resilient systems that scale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#0F1117',
+            surface: '#1A1F2E',
+            'surface-2': '#222840',
+          },
+          fontFamily: {
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #0F1117;
+      color: #E2E8F0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: #0EA5E9;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+      margin-left: 2px;
+    }
+
+    .grid-line {
+      border-color: #1E293B;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse-dot {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    .status-dot {
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    .card-glow {
+      border: 1px solid #1E293B;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-glow:hover {
+      border-color: rgba(14, 165, 233, 0.35);
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.08);
+    }
+
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .section-rule {
+      border-top: 1px solid #1E293B;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0F1117;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0EA5E9;
+    }
+
+    .skill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 2px;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      color: #06B6D4;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor {
+        animation: none;
+        opacity: 1;
+      }
+
+      .status-dot {
+        animation: none;
+      }
+
+      .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    #mobile-menu {
+      display: none;
+    }
+
+    #mobile-menu.open {
+      display: flex;
+    }
+  </style>
+</head>
+
+<body class="antialiased" style="background:#0F1117;color:#E2E8F0;">
+
+  <!-- NAV -->
+  <header id="nav" class="fixed top-0 left-0 right-0 z-50 nav-blur section-rule transition-all duration-300"
+    style="background:rgba(15,17,23,0.85);">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-14">
+      <a href="#hero" class="font-mono text-sm font-medium tracking-wider transition-colors" style="color:#0EA5E9;">
+        <span style="color:#475569;" class="mr-1">~/</span>anas-f-alrifai
+      </a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#about" class="font-mono text-xs tracking-widest uppercase transition-colors" style="color:#94A3B8;"
+          onmouseover="this.style.color='#06B6D4'" onmouseout="this.style.color='#94A3B8'">About</a>
+        <a href="#projects" class="font-mono text-xs tracking-widest uppercase transition-colors" style="color:#94A3B8;"
+          onmouseover="this.style.color='#06B6D4'" onmouseout="this.style.color='#94A3B8'">Projects</a>
+        <a href="#knowledge" class="font-mono text-xs tracking-widest uppercase transition-colors"
+          style="color:#94A3B8;" onmouseover="this.style.color='#06B6D4'"
+          onmouseout="this.style.color='#94A3B8'">Knowledge</a>
+        <a href="#testimonials" class="font-mono text-xs tracking-widest uppercase transition-colors"
+          style="color:#94A3B8;" onmouseover="this.style.color='#06B6D4'"
+          onmouseout="this.style.color='#94A3B8'">Telemetry</a>
+        <a href="#contact" class="font-mono text-xs px-4 py-2 rounded-sm transition-colors"
+          style="border:1px solid rgba(14,165,233,0.5);color:#0EA5E9;"
+          onmouseover="this.style.background='rgba(14,165,233,0.1)'"
+          onmouseout="this.style.background='transparent'">Contact</a>
+      </nav>
+      <button id="menu-toggle" aria-label="Toggle menu" class="md:hidden p-1 transition-colors" style="color:#94A3B8;">
+        <svg id="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" class="hidden">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden flex-col px-6 pb-4 gap-4 section-rule"
+      style="background:rgba(15,17,23,0.97);">
+      <a href="#about" class="font-mono text-xs tracking-widest uppercase py-1" style="color:#94A3B8;">About</a>
+      <a href="#projects" class="font-mono text-xs tracking-widest uppercase py-1" style="color:#94A3B8;">Projects</a>
+      <a href="#knowledge" class="font-mono text-xs tracking-widest uppercase py-1" style="color:#94A3B8;">Knowledge</a>
+      <a href="#testimonials" class="font-mono text-xs tracking-widest uppercase py-1"
+        style="color:#94A3B8;">Telemetry</a>
+      <a href="#contact" class="font-mono text-xs uppercase py-1" style="color:#0EA5E9;">Contact →</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="min-h-screen flex flex-col justify-center pt-14">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <div class="mb-10 flex items-center gap-3">
+        <div class="flex gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:rgba(239,68,68,0.7);"></span>
+          <span class="w-2.5 h-2.5 rounded-full" style="background:rgba(234,179,8,0.7);"></span>
+          <span class="w-2.5 h-2.5 rounded-full" style="background:rgba(34,197,94,0.7);"></span>
+        </div>
+        <span class="font-mono text-xs ml-1" style="color:#475569;">bash — anas@infra-lab:~</span>
+      </div>
+
+      <div class="font-mono text-sm mb-3 select-none">
+        <span style="color:#0EA5E9;">anas@infra-lab</span><span style="color:#64748B;">:</span><span
+          style="color:#06B6D4;">~</span><span style="color:#64748B;"> $ </span><span style="color:#94A3B8;">whoami
+          --verbose</span>
+      </div>
+
+      <h1 class="font-mono text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6"
+        style="color:#E2E8F0;">
+        <span id="typed-headline"></span><span class="cursor"></span>
+      </h1>
+
+      <p class="text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-light" style="color:#94A3B8;">
+        I architect reliable infrastructure, administer complex server environments, and ship performant web systems. If
+        it runs on a network, I've built it — or fixed it at 2 AM.
+      </p>
+
+      <div class="flex flex-wrap gap-6 mb-12">
+        <div class="flex items-center gap-2">
+          <span class="status-dot w-2 h-2 rounded-full inline-block" style="background:#4ade80;"></span>
+          <span class="font-mono text-xs" style="color:#94A3B8;">Available for projects</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full inline-block" style="background:#0EA5E9;"></span>
+          <span class="font-mono text-xs" style="color:#94A3B8;">Los Angeles, CA</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full inline-block" style="background:#475569;"></span>
+          <span class="font-mono text-xs" style="color:#94A3B8;">8+ yrs experience</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects"
+          class="inline-flex items-center gap-2 px-6 py-3 font-mono text-sm font-semibold rounded-sm transition-colors"
+          style="background:#0EA5E9;color:#0F1117;" onmouseover="this.style.background='#06B6D4'"
+          onmouseout="this.style.background='#0EA5E9'">
+          View Projects
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#contact"
+          class="inline-flex items-center gap-2 px-6 py-3 font-mono text-sm rounded-sm transition-colors"
+          style="border:1px solid #334155;color:#CBD5E1;"
+          onmouseover="this.style.borderColor='#64748B';this.style.color='#E2E8F0';"
+          onmouseout="this.style.borderColor='#334155';this.style.color='#CBD5E1';">
+          Get in Touch
+        </a>
+      </div>
+
+      <div class="mt-20 flex items-center gap-3" style="color:#334155;">
+        <div class="w-px h-12 ml-1" style="background:linear-gradient(to bottom,transparent,#334155);"></div>
+        <span class="font-mono text-xs tracking-widest"
+          style="writing-mode:vertical-lr;transform:rotate(180deg);">SCROLL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-rule py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12 fade-in">
+        <span class="font-mono text-xs tracking-widest uppercase" style="color:#0EA5E9;">01 // About</span>
+        <h2 class="text-2xl md:text-3xl font-semibold mt-2" style="color:#E2E8F0;">System Profile</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <div class="fade-in">
+          <p class="leading-relaxed mb-5" style="color:#94A3B8;">
+            With over eight years spanning enterprise networking, Linux/Windows server administration, and modern web
+            development, I sit at the intersection where infrastructure meets application. I've optimized network
+            topologies for manufacturing floors, migrated legacy servers to cloud-hybrid architectures, and built
+            client-facing web platforms from zero.
+          </p>
+          <p class="leading-relaxed mb-8" style="color:#94A3B8;">
+            My approach is documentation-first, automation-heavy, and always with an eye on observability. Systems I
+            build are designed to be understood by the next engineer on shift — not just the one who built them.
+          </p>
+          <a href="#" class="font-mono text-sm inline-flex items-center gap-2 transition-colors" style="color:#0EA5E9;"
+            onmouseover="this.style.color='#06B6D4'" onmouseout="this.style.color='#0EA5E9'">
+            Download CV
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+          </a>
+        </div>
+        <div class="fade-in space-y-5" id="skill-domains"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section-rule py-24" style="background:rgba(26,31,46,0.3);">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12 fade-in">
+        <span class="font-mono text-xs tracking-widest uppercase" style="color:#0EA5E9;">02 // Projects</span>
+        <h2 class="text-2xl md:text-3xl font-semibold mt-2" style="color:#E2E8F0;">Project Topology</h2>
+        <p class="mt-2 text-sm max-w-xl" style="color:#94A3B8;">Documented builds. Each entry includes objective, stack,
+          and solution implemented.</p>
+      </div>
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- PROJECT MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+    style="background:rgba(15,17,23,0.92);backdrop-filter:blur(8px);">
+    <div class="w-full max-w-2xl rounded-sm overflow-y-auto"
+      style="background:#1A1F2E;border:1px solid #1E293B;max-height:90vh;">
+      <div class="flex items-center justify-between p-5" style="border-bottom:1px solid #1E293B;">
+        <span id="modal-label" class="font-mono text-xs tracking-widest uppercase" style="color:#0EA5E9;"></span>
+        <button id="modal-close" class="p-1 transition-colors" style="color:#64748B;"
+          onmouseover="this.style.color='#E2E8F0'" onmouseout="this.style.color='#64748B'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <h3 id="modal-title" class="text-xl font-semibold mb-2" style="color:#E2E8F0;"></h3>
+        <p id="modal-role" class="font-mono text-xs mb-5" style="color:#64748B;"></p>
+        <div class="space-y-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest mb-1" style="color:#475569;">Objective</p>
+            <p id="modal-objective" class="text-sm leading-relaxed" style="color:#94A3B8;"></p>
+          </div>
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest mb-1" style="color:#475569;">Solution</p>
+            <p id="modal-solution" class="text-sm leading-relaxed" style="color:#94A3B8;"></p>
+          </div>
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest mb-2" style="color:#475569;">Stack</p>
+            <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest mb-2" style="color:#475569;">Outcomes</p>
+            <ul id="modal-outcomes" class="space-y-1.5"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KNOWLEDGE BASE -->
+  <section id="knowledge" class="section-rule py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12 fade-in">
+        <span class="font-mono text-xs tracking-widest uppercase" style="color:#0EA5E9;">03 // Knowledge</span>
+        <h2 class="text-2xl md:text-3xl font-semibold mt-2" style="color:#E2E8F0;">Knowledge Base</h2>
+        <p class="mt-2 text-sm max-w-xl" style="color:#94A3B8;">Technical insights, lessons from production, and
+          field-tested approaches.</p>
+      </div>
+      <div id="knowledge-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section-rule py-24" style="background:rgba(26,31,46,0.3);">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12 fade-in">
+        <span class="font-mono text-xs tracking-widest uppercase" style="color:#0EA5E9;">04 // Telemetry</span>
+        <h2 class="text-2xl md:text-3xl font-semibold mt-2" style="color:#E2E8F0;">Client Telemetry</h2>
+        <p class="mt-2 text-sm max-w-xl" style="color:#94A3B8;">Direct signal from clients and managers. Unedited
+          validations.</p>
+      </div>
+      <div id="testimonials-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section-rule py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12 fade-in">
+        <span class="font-mono text-xs tracking-widest uppercase" style="color:#0EA5E9;">05 // Contact</span>
+        <h2 class="text-2xl md:text-3xl font-semibold mt-2" style="color:#E2E8F0;">Open a Connection</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <div class="fade-in">
+          <p class="leading-relaxed mb-8" style="color:#94A3B8;">
+            Whether you're planning a network overhaul, migrating to cloud infrastructure, or need a performant web
+            presence — I'm open to contracts, consulting engagements, and full-time opportunities.
+          </p>
+          <div class="space-y-4" id="contact-links"></div>
+        </div>
+        <div class="fade-in card-glow rounded-sm p-6" style="background:#1A1F2E;">
+          <div class="space-y-4">
+            <div>
+              <label class="font-mono text-xs uppercase tracking-widest block mb-1.5"
+                style="color:#64748B;">Name</label>
+              <input id="contact-name" type="text" placeholder="Jane Smith"
+                class="w-full rounded-sm px-4 py-2.5 text-sm transition-colors font-sans focus:outline-none"
+                style="background:#0F1117;border:1px solid #1E293B;color:#E2E8F0;"
+                onfocus="this.style.borderColor='rgba(14,165,233,0.5)'" onblur="this.style.borderColor='#1E293B'" />
+            </div>
+            <div>
+              <label class="font-mono text-xs uppercase tracking-widest block mb-1.5"
+                style="color:#64748B;">Email</label>
+              <input id="contact-email" type="email" placeholder="jane@company.com"
+                class="w-full rounded-sm px-4 py-2.5 text-sm transition-colors font-sans focus:outline-none"
+                style="background:#0F1117;border:1px solid #1E293B;color:#E2E8F0;"
+                onfocus="this.style.borderColor='rgba(14,165,233,0.5)'" onblur="this.style.borderColor='#1E293B'" />
+            </div>
+            <div>
+              <label class="font-mono text-xs uppercase tracking-widest block mb-1.5"
+                style="color:#64748B;">Message</label>
+              <textarea id="contact-message" rows="4" placeholder="Describe your project or need..."
+                class="w-full rounded-sm px-4 py-2.5 text-sm transition-colors font-sans focus:outline-none resize-none"
+                style="background:#0F1117;border:1px solid #1E293B;color:#E2E8F0;"
+                onfocus="this.style.borderColor='rgba(14,165,233,0.5)'"
+                onblur="this.style.borderColor='#1E293B'"></textarea>
+            </div>
+            <button id="contact-send"
+              class="w-full py-3 font-mono text-sm font-semibold rounded-sm flex items-center justify-center gap-2 transition-colors"
+              style="background:#0EA5E9;color:#0F1117;" onmouseover="this.style.background='#06B6D4'"
+              onmouseout="this.style.background='#0EA5E9'">
+              Send Message
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="section-rule py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-mono text-xs" style="color:#475569;">© <span id="footer-year"></span> Anas Al-Rifai. All systems
+        nominal.</span>
+      <div class="flex items-center gap-2">
+        <span class="status-dot w-1.5 h-1.5 rounded-full inline-block" style="background:#4ade80;"></span>
+        <span class="font-mono text-xs" style="color:#475569;">uptime: 99.9%</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ══════════════════════════════════════
+       DATA ARRAYS — CMS-ready
+    ══════════════════════════════════════ */
+
+    const SITE = {
+      name: "Anas Al-Rifai",
+      title: "IT Support \n& Web Systems Specialist",
+      location: "Aleppo, Syria",
+      email: "anas@qbit.sy",
+      github: "https://github.com/anas-f-alrifai",
+      linkedin: "https://linkedin.com/in/anas-f-alrifai",
+      twitter: "https://twitter.com/anas-f-alrifai",
+    };
+
+    const SKILL_DOMAINS = [
+      {
+        domain: "Networking",
+        level: 75,
+        skills: ["Mikrotik", "Hotspot Systems", "VLANs & DHCP", "Firewall Policies"],
+      },
+      {
+        domain: "System Administration & Development",
+        level: 80,
+        skills: ["Windows 11", "Linux (Ubuntu)"],
+      },
+      {
+        domain: "Web Development",
+        level: 79,
+        skills: ["HTML5 / CSS3", "Tailwind", "Vanilla PHP", "MySQL", "CLoudflare CDN"],
+      },
+      {
+        domain: "Cloud",
+        level: 78,
+        skills: ["Sharepoint", "PowerAutomate", "Nginx", "Grafana"],
+      },
+    ];
+
+    const PROJECTS = [
+      {
+        id: "p01",
+        label: "Network Infrastructure",
+        title: "Manufacturing Plant LAN Redesign",
+        role: "Lead Network Engineer · 2024",
+        summary: "Full topology overhaul of a 600-node manufacturing floor network to eliminate packet loss and improve SCADA reliability.",
+        objective: "A 600-node manufacturing facility was experiencing 12–18% packet loss during peak shift hours, causing SCADA system timeouts and halting production lines. The aging flat network had no segmentation and a single point of failure at the core switch.",
+        solution: "Redesigned the topology to a three-tier hierarchical model with redundant 10G fiber uplinks, implemented VLANs per production zone, and deployed spanning tree with RSTP. Added a second core switch in HSR pair. Documented every port in a CMDB.",
+        stack: ["Cisco Catalyst 9300", "RSTP / HSR", "VLANs", "Fiber Optic", "NetBox", "Wireshark"],
+        outcomes: ["Packet loss reduced to < 0.02%", "Zero SCADA timeouts in 6 months post-deploy", "Mean failover time under 50ms"],
+        featured: true,
+      },
+      {
+        id: "p02",
+        label: "Server Migration",
+        title: "On-Prem to Hybrid Cloud Migration",
+        role: "Systems Architect · 2023",
+        summary: "Migrated 14 on-premises servers to a hybrid AWS / on-prem architecture with zero downtime during business hours.",
+        objective: "A regional law firm running 14 on-prem Windows servers needed to reduce hardware costs and improve disaster recovery posture without disrupting daily legal workflows.",
+        solution: "Designed a hybrid architecture keeping sensitive data on-prem (NAS + AD) while migrating file services and email to AWS S3 + Microsoft 365. Used AWS DMS for data migration with nightly sync until cutover. Implemented Veeam for unified backup.",
+        stack: ["AWS EC2 / S3", "Windows Server 2022", "Active Directory", "Veeam", "AWS DMS", "Microsoft 365"],
+        outcomes: ["42% reduction in infrastructure cost", "RPO < 4 hours, RTO < 2 hours", "No business-hours downtime during migration"],
+        featured: true,
+      },
+      {
+        id: "p03",
+        label: "Web Development",
+        title: "Mobile-First Business Portfolio",
+        role: "Frontend Developer · 2024",
+        summary: "Delivered a static, Lighthouse 100-score portfolio site for a consulting firm — sub-1s load time on 3G.",
+        objective: "A boutique consulting firm needed a web presence that loaded fast on mobile in rural areas with limited connectivity, scored well on Google's Core Web Vitals, and was simple enough for a non-technical team to update.",
+        solution: "Built a fully static HTML/CSS/JS site with zero frameworks. Used Tailwind CSS via CDN, optimized all images to WebP with lazy-loading, and deployed on Cloudflare Pages with edge caching. Provided a JSON data file the client edits for content updates.",
+        stack: ["HTML5", "Tailwind CSS", "Vanilla JS", "WebP / Lazy Load", "Cloudflare Pages", "Lighthouse"],
+        outcomes: ["Lighthouse score: 100/100/100/100", "LCP < 0.9s on 3G", "Client self-updates content via JSON"],
+        featured: false,
+      },
+      {
+        id: "p04",
+        label: "Automation",
+        title: "Network Config Backup Automation",
+        role: "DevOps Engineer · 2023",
+        summary: "Ansible playbooks that auto-backup and diff every network device config nightly, with Slack alerts on changes.",
+        objective: "An MSP managing 80+ client network devices had no automated backup of device configurations. A misconfiguration on one device took 6 hours to recover because there was no known-good config baseline.",
+        solution: "Built an Ansible playbook suite that SSHs into every device nightly, pulls running configs, diffs against the last known-good, and commits changes to a private Git repo. Slack webhook alerts fire on any unexpected change with a diff summary.",
+        stack: ["Ansible", "Python", "Git", "Slack API", "SSH", "Cron"],
+        outcomes: ["100% of devices backed up nightly", "Mean config recovery time: 8 minutes", "3 unauthorized changes detected in first 30 days"],
+        featured: false,
+      },
+      {
+        id: "p05",
+        label: "Monitoring",
+        title: "Observability Stack Deployment",
+        role: "Systems Engineer · 2023",
+        summary: "Deployed a full Prometheus + Grafana stack with PagerDuty integration for a 40-server environment.",
+        objective: "A SaaS startup had no visibility into server health. Incidents were discovered by users, not engineers, leading to SLA breaches and customer churn.",
+        solution: "Deployed Prometheus with node_exporter on all 40 servers, configured Alertmanager with PagerDuty routing, and built Grafana dashboards for SRE on-call review. Added custom application metrics via client libraries and set up weekly automated capacity reports.",
+        stack: ["Prometheus", "Grafana", "Alertmanager", "PagerDuty", "Node Exporter", "Docker"],
+        outcomes: ["MTTD reduced from 47min to 4min", "SLA compliance improved to 99.95%", "Zero user-reported incidents in Q4"],
+        featured: false,
+      },
+      {
+        id: "p06",
+        label: "Security",
+        title: "Firewall Policy Audit & Hardening",
+        role: "Security Engineer · 2024",
+        summary: "Audited and rewrote 400+ firewall rules across a multi-site enterprise, reducing attack surface by 60%.",
+        objective: "A multi-site retailer had accumulated over 400 firewall rules across 6 sites over 10 years — many redundant or overly permissive. An external pen test flagged critical lateral movement paths.",
+        solution: "Documented all rules against current traffic using firewall log analysis, identified and removed 240 obsolete rules, rewrote remaining rules with least-privilege principles, and implemented geo-IP blocking on external-facing interfaces. Produced a living policy document.",
+        stack: ["Palo Alto NGFW", "Panorama", "Splunk", "Excel", "Python (log parsing)"],
+        outcomes: ["240 redundant rules removed", "Attack surface reduced ~60%", "Pen test clean on re-audit"],
+        featured: false,
+      },
+    ];
+
+    const KNOWLEDGE_ARTICLES = [
+      {
+        id: "k01",
+        category: "Networking",
+        title: "Why Your VLANs Are Leaking (And How to Find It)",
+        summary: "Native VLAN mismatches are responsible for more lateral movement paths than most teams realize. Here's how to audit your trunk ports in under an hour.",
+        readTime: "6 min",
+        tags: ["VLANs", "Security", "Cisco"],
+      },
+      {
+        id: "k02",
+        category: "Automation",
+        title: "Idempotent Ansible Roles: A Field-Tested Template",
+        summary: "Writing playbooks that are safe to re-run is harder than it sounds. This is the role structure I've iterated to after deploying to 200+ nodes.",
+        readTime: "8 min",
+        tags: ["Ansible", "DevOps", "Python"],
+      },
+      {
+        id: "k03",
+        category: "Web Dev",
+        title: "The Static-First Stack That Scores 100 on Lighthouse",
+        summary: "No framework, no build step, no excuses. A discipline-driven approach to building blazing-fast sites that non-developers can maintain.",
+        readTime: "5 min",
+        tags: ["Performance", "HTML", "Tailwind"],
+      },
+      {
+        id: "k04",
+        category: "Systems",
+        title: "Structured Runbooks: The Habit That Cuts Your RTO in Half",
+        summary: "Most runbooks are written in a panic during an incident. Here's a template I use before incidents happen — and why the diff matters.",
+        readTime: "7 min",
+        tags: ["SRE", "Documentation", "Linux"],
+      },
+    ];
+
+    const TESTIMONIALS = [
+      {
+        id: "t01",
+        name: "Sarah Okonkwo",
+        role: "VP of Operations",
+        company: "Veriex Manufacturing",
+        avatar: "SO",
+        rating: 5,
+        quote: "Anas redesigned our entire plant network without a single hour of unplanned downtime. The SCADA stability improvement was immediate and measurable. This wasn't just good technical work — it was excellent communication at every stage.",
+      },
+      {
+        id: "t02",
+        name: "Marcus Teller",
+        role: "CTO",
+        company: "Caldwell & Associates",
+        avatar: "MT",
+        rating: 5,
+        quote: "Our server migration was the most complex IT project we'd undertaken. Anas's hybrid cloud design saved us 42% in infrastructure costs and gave us a disaster recovery posture we never had before. Methodical, documented, and zero surprises.",
+      },
+      {
+        id: "t03",
+        name: "Diana Reyes",
+        role: "IT Director",
+        company: "Apex MSP Group",
+        avatar: "DR",
+        rating: 5,
+        quote: "The config backup automation Anas built caught three unauthorized changes in the first month alone. One of them was a misconfiguration that would have taken a client site down. This tool paid for itself on day 31.",
+      },
+      {
+        id: "t04",
+        name: "James Whitfield",
+        role: "Engineering Manager",
+        company: "Luminate SaaS",
+        avatar: "JW",
+        rating: 5,
+        quote: "Before Anas, we found out about incidents from customer emails. Now our on-call team gets paged before users even notice. The Grafana dashboards he built are the first thing I open every morning.",
+      },
+      {
+        id: "t05",
+        name: "Priya Nambiar",
+        role: "Owner",
+        company: "Nambiar Consulting Group",
+        avatar: "PN",
+        rating: 5,
+        quote: "I needed a website that worked on slow connections in rural areas. Anas delivered something that loads in under a second on a 3G connection and scored perfect on Google's tests. My clients notice it.",
+      },
+      {
+        id: "t06",
+        name: "Kevin Larson",
+        role: "CISO",
+        company: "Nexbridge Retail",
+        avatar: "KL",
+        rating: 5,
+        quote: "The firewall audit was long overdue. Anas found 240 dead rules and documented every decision in a way my whole team could understand. The follow-up pen test came back clean. Highly recommend for anyone who hasn't audited their rules in years.",
+      },
+    ];
+
+    const CONTACT_LINKS = [
+      { label: "Email", value: SITE.email, href: `mailto:${SITE.email}`, icon: "mail" },
+      { label: "GitHub", value: "anas-f-alrifai", href: SITE.github, icon: "github" },
+      { label: "LinkedIn", value: "anas-f-alrifai", href: SITE.linkedin, icon: "linkedin" },
+    ];
+
+    /* ══════════════════════════════════════
+       SVG ICON MAP
+    ══════════════════════════════════════ */
+    const ICONS = {
+      mail: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+      github: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>`,
+      linkedin: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
+      star: `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>`,
+      external: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>`,
+    };
+
+    /* ══════════════════════════════════════
+       RENDER — Skill Domains
+    ══════════════════════════════════════ */
+    function renderSkillDomains() {
+      const container = document.getElementById('skill-domains');
+      container.innerHTML = SKILL_DOMAINS.map(d => `
+        <div class="card-glow rounded-sm p-4" style="background:#1A1F2E;">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs tracking-wide" style="color:#0EA5E9;">${d.domain}</span>
+            <span class="font-mono text-xs" style="color:#475569;">${d.level}%</span>
+          </div>
+          <div class="w-full h-1 rounded-full mb-3 overflow-hidden" style="background:#1E293B;">
+            <div class="h-full rounded-full" style="width:${d.level}%;background:linear-gradient(to right,#0EA5E9,#06B6D4);transition:width 1s ease;"></div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${d.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ══════════════════════════════════════
+       RENDER — Projects
+    ══════════════════════════════════════ */
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = PROJECTS.map(p => `
+        <article class="card-glow rounded-sm p-5 fade-in flex flex-col cursor-pointer" style="background:#1A1F2E;" data-project="${p.id}" role="button" tabindex="0" aria-label="View project: ${p.title}">
+          <div class="flex items-start justify-between mb-4">
+            <span class="font-mono text-xs tracking-widest uppercase" style="color:#0EA5E9;">${p.label}</span>
+            ${p.featured ? `<span class="font-mono text-xs px-2 py-0.5 rounded-sm" style="background:rgba(14,165,233,0.1);color:#0EA5E9;border:1px solid rgba(14,165,233,0.2);">Featured</span>` : ''}
+          </div>
+          <h3 class="text-base font-semibold mb-2 leading-snug" style="color:#E2E8F0;">${p.title}</h3>
+          <p class="text-sm leading-relaxed flex-1 mb-4" style="color:#94A3B8;">${p.summary}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            ${p.stack.slice(0, 3).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+            ${p.stack.length > 3 ? `<span class="skill-tag">+${p.stack.length - 3}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 mt-auto" style="color:#0EA5E9;">
+            <span class="font-mono text-xs">View case study</span>
+            ${ICONS.external}
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-project]').forEach(card => {
+        const open = () => openProjectModal(card.dataset.project);
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
+      });
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-label').textContent = p.label;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-role').textContent = p.role;
+      document.getElementById('modal-objective').textContent = p.objective;
+      document.getElementById('modal-solution').textContent = p.solution;
+      document.getElementById('modal-stack').innerHTML = p.stack.map(s => `<span class="skill-tag">${s}</span>`).join('');
+      document.getElementById('modal-outcomes').innerHTML = p.outcomes.map(o =>
+        `<li class="flex items-start gap-2 text-sm" style="color:#94A3B8;"><span style="color:#0EA5E9;margin-top:2px;flex-shrink:0;">→</span> ${o}</li>`
+      ).join('');
+      const modal = document.getElementById('project-modal');
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    /* ══════════════════════════════════════
+       RENDER — Knowledge
+    ══════════════════════════════════════ */
+    function renderKnowledge() {
+      const grid = document.getElementById('knowledge-grid');
+      grid.innerHTML = KNOWLEDGE_ARTICLES.map(a => `
+        <article class="card-glow rounded-sm p-5 fade-in" style="background:#1A1F2E;">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs tracking-widest uppercase" style="color:#0EA5E9;">${a.category}</span>
+            <span class="font-mono text-xs" style="color:#475569;">${a.readTime} read</span>
+          </div>
+          <h3 class="text-base font-semibold mb-2 leading-snug" style="color:#E2E8F0;">${a.title}</h3>
+          <p class="text-sm leading-relaxed mb-4" style="color:#94A3B8;">${a.summary}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            ${a.tags.map(t => `<span class="skill-tag">${t}</span>`).join('')}
+          </div>
+          <a href="#" class="font-mono text-xs inline-flex items-center gap-1.5 transition-colors" style="color:#64748B;" onmouseover="this.style.color='#0EA5E9'" onmouseout="this.style.color='#64748B'">
+            Read article ${ICONS.external}
+          </a>
+        </article>
+      `).join('');
+    }
+
+    /* ══════════════════════════════════════
+       RENDER — Testimonials
+    ══════════════════════════════════════ */
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonials-grid');
+      grid.innerHTML = TESTIMONIALS.map(t => `
+        <article class="card-glow rounded-sm p-5 fade-in flex flex-col" style="background:#1A1F2E;">
+          <div class="flex items-center gap-1 mb-4" style="color:#0EA5E9;">
+            ${ICONS.star.repeat(t.rating)}
+          </div>
+          <blockquote class="text-sm leading-relaxed flex-1 mb-5 italic" style="color:#94A3B8;">
+            "${t.quote}"
+          </blockquote>
+          <div class="flex items-center gap-3 pt-4" style="border-top:1px solid #1E293B;">
+            <div class="w-9 h-9 rounded-sm flex items-center justify-center font-mono text-xs font-semibold flex-shrink-0" style="background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);color:#0EA5E9;">
+              ${t.avatar}
+            </div>
+            <div>
+              <div class="text-sm font-medium" style="color:#E2E8F0;">${t.name}</div>
+              <div class="font-mono text-xs" style="color:#475569;">${t.role} · ${t.company}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ══════════════════════════════════════
+       RENDER — Contact Links
+    ══════════════════════════════════════ */
+    function renderContactLinks() {
+      const container = document.getElementById('contact-links');
+      container.innerHTML = CONTACT_LINKS.map(l => `
+        <a href="${l.href}" target="_blank" rel="noopener" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-sm flex items-center justify-center transition-colors" style="border:1px solid #1E293B;color:#64748B;"
+            onmouseover="this.style.borderColor='rgba(14,165,233,0.4)';this.style.color='#0EA5E9';"
+            onmouseout="this.style.borderColor='#1E293B';this.style.color='#64748B';">
+            ${ICONS[l.icon]}
+          </div>
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest" style="color:#475569;">${l.label}</div>
+            <div class="text-sm transition-colors" style="color:#94A3B8;">${l.value}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    /* ══════════════════════════════════════
+       TYPING HERO
+    ══════════════════════════════════════ */
+    function typeText(el, text, speed) {
+      let i = 0;
+      el.innerHTML = '';
+      function tick() {
+        if (i < text.length) {
+          el.innerHTML += text[i] === '\n' ? '<br>' : text[i];
+          i++;
+          setTimeout(tick, speed + (Math.random() * 20 - 10));
+        }
+      }
+      tick();
+    }
+
+    /* ══════════════════════════════════════
+       SCROLL FADE-IN
+    ══════════════════════════════════════ */
+    function initFadeIn() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+    }
+
+    /* ══════════════════════════════════════
+       MOBILE MENU
+    ══════════════════════════════════════ */
+    function initMobileMenu() {
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const iconO = document.getElementById('icon-open');
+      const iconC = document.getElementById('icon-close');
+      toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        iconO.classList.toggle('hidden', open);
+        iconC.classList.toggle('hidden', !open);
+      });
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        iconO.classList.remove('hidden');
+        iconC.classList.add('hidden');
+      }));
+    }
+
+    /* ══════════════════════════════════════
+       MODAL
+    ══════════════════════════════════════ */
+    function initModal() {
+      const modal = document.getElementById('project-modal');
+      document.getElementById('modal-close').addEventListener('click', () => {
+        modal.style.display = 'none'; document.body.style.overflow = '';
+      });
+      modal.addEventListener('click', e => {
+        if (e.target === modal) { modal.style.display = 'none'; document.body.style.overflow = ''; }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') { modal.style.display = 'none'; document.body.style.overflow = ''; }
+      });
+    }
+
+    /* ══════════════════════════════════════
+       CONTACT (mailto)
+    ══════════════════════════════════════ */
+    function initContact() {
+      document.getElementById('contact-send').addEventListener('click', () => {
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        if (!name || !email || !message) { alert('Please fill in all fields.'); return; }
+        const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+        window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+      });
+    }
+
+    /* ══════════════════════════════════════
+       BOOT
+    ══════════════════════════════════════ */
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSkillDomains();
+      renderProjects();
+      renderKnowledge();
+      renderTestimonials();
+      renderContactLinks();
+      initMobileMenu();
+      initModal();
+      initContact();
+      setTimeout(() => typeText(document.getElementById('typed-headline'), SITE.title, 50), 500);
+      requestAnimationFrame(() => requestAnimationFrame(initFadeIn));
+    });
+  </script>
+</body>
+
+</html>
