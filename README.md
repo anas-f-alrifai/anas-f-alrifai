@@ -1,14 +1,19 @@
-# Hi, I’m Anas 👋
+# أهلًا، أنا أنس 👋 · Hi, I’m Anas
 
-I work on e-commerce projects in PHP and build software for Sanad’s staff, finance and IT teams.
+Give me a spreadsheet, a router and a question about why the numbers look wrong, and I’m happy to dig in. I build e-commerce projects in PHP and software for Sanad’s staff, finance and IT teams. My favorite part is usually the detail that sounded trivial when we started.
 
-## Selected work for Sanad
+## The cup that comes in packs of 50
 
-| Project | What I built | Technologies |
-| --- | --- | --- |
-| Procurement and finance | A vendor ledger for purchases, payments and balances, with spreadsheet imports and Arabic payment-order PDFs. | JavaScript, Vite, Cloudflare Workers, D1 |
-| Materials catalog and activity planner | A USD/SYP price catalog and a planner that turns attendance into purchase quantities and exports estimates to Excel. | JavaScript, Cloudflare Workers, D1, Cloudinary |
-| Staff portal | An Arabic and English directory of announcements, policies and forms. Staff can install it and search previously loaded content offline. | JavaScript, service workers, Cloudflare Workers, D1 |
-| Staff sign-in | A two-app single sign-on demo and an employee invitation flow for Procurement with role-based access. | Auth0, OpenID Connect, Node.js, Express |
-| Network dashboard | A local dashboard that samples router counters to estimate traffic by device, with an offline demo for exploring the interface. | MikroTik RouterOS, SSH, Node.js, PowerShell |
-| Payment-report automation | A pilot that validates payment counts and totals before writing to SharePoint, with duplicate protection on replay. | Power Automate, SharePoint, TypeScript, Excel Office Scripts |
+Say you’re planning a workshop. You need 51 cups. The catalog sells them in sleeves of 50. Someone has to remember to order two sleeves, and I’d much rather teach the software that rule once.
+
+That little calculation is part of the **Sanad materials planner**. It takes attendance, days and breaks, works out what to buy, estimates the cost in USD and SYP, and hands the organizer an Excel sheet. Underneath are JavaScript, Cloudflare Workers and D1, with Cloudinary for the catalog photos.
+
+## A few more questions I’ve built around
+
+- **What do we owe this vendor?** In Procurement, purchases and payments feed a vendor ledger. Finance can also issue an Arabic payment-order PDF. Keeping those actions separate means printing an order never changes a balance. I built it with JavaScript, Vite, Cloudflare Workers and D1.
+- **What can a colleague still find when the Wi-Fi drops?** The bilingual Staff Portal uses a service worker to keep previously loaded announcements and directory entries searchable offline. The external form can wait for a connection. Finding its name shouldn’t have to.
+- **Can the same sign-in feel familiar across two apps?** I tried that with two small Express apps and OpenID Connect, then used Auth0 for Procurement invitations. A colleague follows one setup link and lands in the workspace with the permissions assigned to them.
+- **Which device is using the bandwidth?** My MikroTik dashboard uses Node.js and SSH to read RouterOS counters. One reading gives me a number. The difference between two readings tells me something about traffic. There’s an offline demo for exploring the dashboard without a router.
+- **What if the total is right and the row count is wrong?** That’s a case my payment-import pilot checks. A TypeScript Excel Office Script reads the report, and the Power Automate pilot checks the batch before writing to SharePoint. Running the same valid batch twice should still leave one copy.
+
+If you’ve ever opened a spreadsheet to answer one small question and ended up building a tool around it, I’d love to hear what the question was. [Find me on LinkedIn](https://linkedin.com/in/anas-f-alrifai)
