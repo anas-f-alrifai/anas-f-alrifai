@@ -1,6 +1,10 @@
+![Anas Al-Rifai with a network switch, ledger paper and stacks of workshop cups](assets/anas-workbench.png)
+
 # Hi, I’m Anas
 
 Give me a spreadsheet, a router and a question about why the numbers look wrong, and I’m happy to dig in. I build e-commerce projects in PHP and software for Sanad’s staff, finance and IT teams. My favorite part is usually the detail that sounded trivial when we started.
+
+<img src="https://skillicons.dev/icons?i=php" width="38" height="38" alt="PHP"> <img src="https://skillicons.dev/icons?i=js" width="38" height="38" alt="JavaScript"> <img src="https://skillicons.dev/icons?i=ts" width="38" height="38" alt="TypeScript"> <img src="https://skillicons.dev/icons?i=nodejs" width="38" height="38" alt="Node.js"> <img src="https://skillicons.dev/icons?i=express" width="38" height="38" alt="Express"> <img src="https://skillicons.dev/icons?i=vite" width="38" height="38" alt="Vite"> <img src="https://skillicons.dev/icons?i=cloudflare" width="38" height="38" alt="Cloudflare"> <img src="https://skillicons.dev/icons?i=powershell" width="38" height="38" alt="PowerShell">
 
 ## The cup that comes in packs of 50
 
