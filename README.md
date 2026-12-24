@@ -1,4 +1,4 @@
-# أهلًا، أنا أنس 👋 · Hi, I’m Anas
+# Hi, I’m Anas
 
 Give me a spreadsheet, a router and a question about why the numbers look wrong, and I’m happy to dig in. I build e-commerce projects in PHP and software for Sanad’s staff, finance and IT teams. My favorite part is usually the detail that sounded trivial when we started.
 
